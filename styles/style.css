@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap');
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: "Momo Trust Sans", sans-serif;
+	font-size: 20px;
+	line-height: 1.5;
+}
+
+body {
+	background-image: url("/assets/images/background.jpg");
+	background-repeat: repeat;
+	color: #472d30;
+}
+
+input, button {
+	font-family: inherit;
+}
+
+h1 {
+	font-family: "Momo Trust Display", sans-serif;
+	font-size: 3.5rem;
+	text-align: center;
+	margin-block-end: 0;
+}
+
+.slogan {
+	text-align: center;
+	font-size: 1.66rem;
+}
+
+main {
+	inline-size: min(80ch, 100%);
+	margin: 2rem auto;
+	padding: 2rem 1rem;
+	border-radius: 1rem;
+	background-color: #f5ebe0;
+	border: 2px solid #c19971;
+}
+
+#guessed-words {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(20ch, 1fr));
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		text-align: left;
+		padding: 0.25rem 0.5rem;
+		border-radius: 0.25rem;
+		background-color: #ffffff;
+		border: 2px dashed #c19971;
+		min-block-size: calc(2rem + 4px);
+		transition: all 300ms ease-out;
+
+		&.correct {
+			background-color: darkgreen;
+			border: 2px solid darkgreen;
+			color: white;
+		}
+	}
+
+	&:empty {
+		display: block;
+
+		&::before {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			content: "Ingen ord som skal gjettes funnet. Husk at du må lage <li>-elementer inne i dette <ul>-elementet for hvert ord som skal gjettes!";
+			border: 3px dashed #c19971;
+			font-size: 1rem;
+			text-align: center;
+			min-block-size: 5rem;
+			inline-size: 100%;
+			padding: 1rem;
+		}
+	}
+}
+
+#controls {
+	margin-block: 2rem;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 1rem;
+	width: 66%;
+	margin-inline: auto;
+}
+
+#guess {
+	font-size: 1.5rem;
+	padding: 0.5rem 1rem;
+	border: 0;
+	border-radius: 1rem;
+	margin-inline: auto;
+	display: block;
+	width: 100%;
+}
+
+#submit {
+	border: 0;
+	border-top-right-radius: 1rem;
+	border-bottom-right-radius: 1rem;
+	background-color: #472d30;
+	color: #e9d8a6;
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+#timer {
+	font-size: 2rem;
+	font-weight: bold;
+	font-family: monospace;
+	font-variant-numeric: tabular-nums;
+	border: 2px solid currentColor;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	padding: 1rem;
+	line-height: 2;
+	text-align: center;
+}
